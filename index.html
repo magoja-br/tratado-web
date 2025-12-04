@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tratado da Verdadeira Devoção (Texto Integral)</title>
+    <style>
+        :root {
+            --primary: #800020; /* Vinho */
+            --secondary: #2c3e50;
+            --bg: #fdfbf7;
+            --card-bg: #ffffff;
+            --text: #222;
+            --border: #dcdcdc;
+            --accent: #d4af37; /* Dourado */
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            padding-bottom: 60px;
+            font-size: 1.05rem;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        h1 { margin: 0; font-size: 1.6rem; font-family: -apple-system, sans-serif; letter-spacing: 0.5px; }
+        .subtitle { font-size: 0.9rem; opacity: 0.9; margin-top: 8px; font-family: -apple-system, sans-serif; }
+
+        /* Navegação por Abas */
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 80px;
+            z-index: 999;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px 10px;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--secondary);
+            cursor: pointer;
+            border-bottom: 4px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-family: -apple-system, sans-serif;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background-color: rgba(128, 0, 32, 0.05);
+        }
+
+        /* Conteúdo das Abas */
+        .tab-content {
+            display: none;
+            padding: 25px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 80vh;
+        }
+
+        .tab-content.active { display: block; }
+
+        /* Tipografia de Conteúdo */
+        h2 { 
+            color: var(--primary); 
+            font-size: 1.8rem; 
+            border-bottom: 2px solid var(--accent); 
+            padding-bottom: 10px; 
+            margin-top: 40px; 
+            font-family: -apple-system, sans-serif;
+        }
+        
+        h3 { 
+            color: var(--secondary); 
+            font-size: 1.4rem; 
+            margin-top: 35px; 
+            font-weight: 700;
+            font-family: -apple-system, sans-serif;
+        }
+
+        h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-family: -apple-system, sans-serif;
+        }
+
+        p { margin-bottom: 18px; text-align: justify; }
+        
+        ul, ol { margin-bottom: 20px; padding-left: 25px; }
+        li { margin-bottom: 10px; }
+
+        .quote-box {
+            background-color: #f8f8f8;
+            border-left: 5px solid var(--primary);
+            padding: 20px;
+            margin: 25px 0;
+            font-style: italic;
+            color: #444;
+        }
+
+        /* Search Bar */
+        .search-container {
+            margin-bottom: 25px;
+        }
+        .search-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* Cards para Listas */
+        .data-list { display: grid; gap: 20px; }
+        .data-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .data-card .meta { font-size: 0.9rem; color: #777; margin-bottom: 10px; font-style: italic; font-family: sans-serif; }
+        .data-card .content { font-size: 1.05rem; color: var(--text); }
+
+        /* Botão Voltar ao Início */
+        #backToTop {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            display: none; /* Oculto por padrão */
+            z-index: 2000;
+            transition: all 0.3s ease;
+            text-align: center;
+            line-height: 55px;
+        }
+
+        #backToTop:hover {
+            background-color: #5a0016;
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .data-list { grid-template-columns: 1fr 1fr; }
+            header { padding: 40px; }
+            h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header id="top">
+    <h1>Tratado da Verdadeira Devoção</h1>
+    <div class="subtitle">Texto Integral das Notas</div>
+</header>
+
+<nav class="tabs">
+    <button class="tab-btn active" onclick="openTab(event, 'doutrina')">Doutrina</button>
+    <button class="tab-btn" onclick="openTab(event, 'faq')">Sagrado Coração</button>
+    <button class="tab-btn" onclick="openTab(event, 'santos')">Santos</button>
+    <button class="tab-btn" onclick="openTab(event, 'biblia')">Bíblia</button>
+</nav>
+
+<button id="backToTop" onclick="scrollToTop()" title="Voltar ao Início">↑</button>
+
+<div id="doutrina" class="tab-content active">
+    
+    <p>Este tratado, conforme delineado por São Luís Maria Grignion de Montfort, descreve a Perfeita Devoção à Santíssima Virgem, que é, essencialmente, a Perfeita Consagração a Jesus Cristo. A devoção é apresentada como o caminho mais seguro, curto e perfeito para a santidade, baseada na união íntima e submissão total a Maria, que é o meio escolhido por Deus para vir a nós e para que possamos ir a Ele.</p>
+
+    <h2>I. Verdades Fundamentais e Necessidade da Devoção</h2>
+
+    <h3>1. Jesus Cristo é o Fim Último</h3>
+    <p>Jesus Cristo é o único fundamento de salvação, o Alfa e o Ômega, e o fim último de todas as devoções. A devoção a Maria só é necessária para que possamos encontrar, amar e servir a Jesus Cristo perfeitamente.</p>
+
+    <h3>2. A Conduta Divina e Imutável</h3>
+    <p>Deus quis realizar Suas maiores obras por meio da Santíssima Virgem.</p>
+    <ul>
+        <li><strong>Deus Pai</strong> só deu Seu Filho ao mundo por Maria, pois o mundo era indigno de recebê-Lo diretamente. Ele reuniu todas as Suas graças e chamou-as Maria, fazendo dela a Tesoureira universal de Seus bens.</li>
+        <li><strong>Deus Filho</strong> se encarnou em Maria e Lhe deu mais glória, submetendo-se a Ela durante trinta anos, do que se tivesse convertido o mundo por prodígios. Ele conserva essa submissão no céu.</li>
+        <li><strong>O Espírito Santo</strong>, Sua Esposa fiel, só se torna operante e poderoso nas almas na medida em que encontra Maria reproduzida nelas. É por Maria que Ele forma os predestinados, os membros do corpo místico de Cristo.</li>
+    </ul>
+
+    <h3>3. Nossa Escravidão a Jesus e Maria</h3>
+    <p>O cristão pertence a Jesus Cristo como um escravo de amor. A devoção consiste em fazer-se voluntariamente escravo de Jesus em Maria. Essa escravidão voluntária é a mais perfeita e gloriosa, pois por ela se escolhe Deus e Seu serviço sobre todas as coisas.</p>
+
+    <h3>4. A Devoção como Sinal de Predestinação</h3>
+    <p>A Santíssima Virgem é necessária aos homens para chegarem a seu último fim. A aversão ou negligência em honrar Maria é um sinal provável e próximo de condenação eterna, enquanto ser-lhe verdadeiramente devotado é um indício certo de predestinação. Maria deve ser mais conhecida nos últimos tempos, pois Ela esmagará a cabeça do demônio e suscitará grandes santos para combater os inimigos de Deus.</p>
+
+    <hr>
+
+    <h2>II. A Consagração Perfeita</h2>
+    <p>A perfeita devoção ou perfeita consagração a Jesus Cristo é uma perfeita e inteira consagração de si mesmo à Santíssima Virgem, sendo uma renovação perfeita dos votos do santo batismo.</p>
+    <p>A consagração implica a entrega total:</p>
+    <ul>
+        <li><strong>Corpo e Alma:</strong> Com todos os membros, sentidos e potências.</li>
+        <li><strong>Bens Exteriores:</strong> Fortunas, presentes e futuros.</li>
+        <li><strong>Bens Interiores e Espirituais:</strong> Os méritos, virtudes, boas obras passadas, presentes e futuras.</li>
+    </ul>
+    <p>O fiel cede o valor satisfatório e impetratório de suas ações a Maria para que Ela os distribua conforme a vontade e para a maior glória de Seu Filho, sem reter nada para si. Este ato heroico e desinteressado desarraiga o espírito de propriedade e amor-próprio.</p>
+
+    <hr>
+
+    <h2>III. Efeitos e Vantagens Maravilhosas</h2>
+    <p>A fidelidade a esta devoção produz efeitos maravilhosos:</p>
+
+    <h3>1. Imitação e União com Cristo</h3>
+    <p>O fiel glorifica a Deus imitando o exemplo de Jesus Cristo, que se submeteu a Maria. Maria nos conduz de modo fácil, curto, perfeito e seguro à união com Nosso Senhor.</p>
+
+    <h3>2. Proteção e Enriquecimento</h3>
+    <p>Maria purifica as ações de toda mancha de amor-próprio, embeleza-as com Seus méritos e as torna aceitáveis a Jesus Cristo. Ela se entrega inteiramente ao Seu escravo e é a depositária universal de todas as graças, conservando-as em Seu Coração fiel e poderoso (Sendo o fiel "o tesouro de Deus").</p>
+
+    <h3>3. Graças Específicas</h3>
+    <p>O fiel recebe o conhecimento e desprezo de si mesmo (humildade), uma parte da fé invencível de Maria, a graça do puro amor (libertando do temor servil), e a comunicação de Seu espírito para glorificar o Senhor.</p>
+
+    <h3>4. Apoio ao Próximo</h3>
+    <p>Por esta consagração, o fiel se torna um instrumento de caridade eminente, permitindo que Maria use o valor satisfatório de suas obras para aliviar almas do Purgatório e converter pecadores, de modo mais eficaz do que se o fizesse por si mesmo.</p>
+
+    <h3>5. Caminho Seguro</h3>
+    <p>A devoção é ilustrada pela figura bíblica de Rebeca e Jacó (Gn 27). Maria (Rebeca) veste Seus servos (Jacó) com as vestes de Seu Filho (Esaú), conseguindo-lhes a bênção do Pai celestial, apesar de serem indignos.</p>
+
+    <hr>
+
+    <h2>IV. Práticas Especiais e Interiores</h2>
+    <p>O essencial da devoção reside no interior, mas inclui práticas exteriores que não devem ser negligenciadas.</p>
+
+    <h3>1. Preparação e Consagração</h3>
+    <p>O fiel deve dedicar três semanas de exercícios espirituais:</p>
+    <ul>
+        <li><strong>1ª Semana:</strong> Conhecimento de si mesmo e contrição dos pecados (em espírito de humildade).</li>
+        <li><strong>2ª Semana:</strong> Conhecimento da Santíssima Virgem.</li>
+        <li><strong>3ª Semana:</strong> Conhecimento de Jesus Cristo.</li>
+    </ul>
+    <p>A consagração solene é feita com Confissão e Comunhão, recitando e assinando a fórmula e oferecendo um tributo em penitência.</p>
+
+    <h3>2. Práticas Exteriores</h3>
+    <ul>
+        <li><strong>Uso de Pequenas Cadeias de Ferro:</strong> Como sinal da escravidão de amor a Jesus em Maria, lembrando o voto batismal e protegendo dos grilhões do pecado.</li>
+        <li><strong>Devoção à Ave-Maria/Rosário:</strong> A Ave-Maria é a Saudação Angélica que esmaga o demônio. Deve ser recitada com atenção, devoção e modéstia.</li>
+        <li><strong>Devoção ao Mistério da Encarnação (25 de Março):</strong> Honrando a dependência de Jesus para com Maria e agradecendo as graças concedidas a Ela.</li>
+        <li><strong>Recitação do Magnificat:</strong> O cântico de Maria, o maior sacrifício de louvor a Deus na lei da graça.</li>
+    </ul>
+
+    <h3>3. Práticas Interiores (A Perfeição)</h3>
+    <p>O caminho para a mais alta perfeição é fazer todas as ações:</p>
+    <ul>
+        <li><strong>Por Maria:</strong> Conduzindo-se pelo Seu espírito (que é o Espírito de Deus), renunciando ao próprio espírito.</li>
+        <li><strong>Com Maria:</strong> Olhando-A como modelo de todas as virtudes (fé, humildade, pureza) e imitando-A.</li>
+        <li><strong>Em Maria:</strong> Morando n'Ela, que é o paraíso terrestre do novo Adão e o Santo dos santos.</li>
+        <li><strong>Para Maria:</strong> Servindo-A como fim próximo (sendo Jesus Cristo o fim último), empreendendo grandes coisas em Sua honra.</li>
+    </ul>
+
+    <h3>A Prática na Santa Comunhão (Suplemento)</h3>
+    <p>Recomenda-se que, antes da Comunhão, o fiel renove sua consagração e suplique a Maria que Lhe empreste Seu Coração (<em>"Accipio te in mea omnia. Praebe mihi cor tuum, o Maria!"</em>) para receber Jesus. Depois de comungar, o fiel deve introduzir Jesus Cristo no Coração de Maria, para que Ele seja adorado, amado e glorificado por Ela em espírito e verdade, e pedir por Maria que cresça em Sua alma.</p>
+
+    <h3>Analogia</h3>
+    <p>A devoção é como um marinheiro que, em vez de enfrentar um mar revolto (o mundo e o amor-próprio) num barco frágil (a alma humana), decide embarcar numa nau inexpugnável e perfeitíssima (Maria). Ali, ele entrega todo o seu tesouro (suas ações e méritos) ao Capitão (Jesus) por meio da Rainha (Maria), navegando sem desvios, de forma segura e rápida, rumo ao porto final (a união com Deus).</p>
+</div>
+
+<div id="faq" class="tab-content">
+    <h2>A Consagração à Virgem Maria não conflita com a consagração ao Sagrado Coração de Jesus?</h2>
+    
+    <p>Excelente pergunta, que toca num ponto importante da espiritualidade católica. A resposta curta é: <strong>não, não há conflito. Pelo contrário, as duas consagrações se complementam e se ordenam perfeitamente.</strong></p>
+    
+    <p>Para entender por quê, é preciso ver a lógica teológica e espiritual por trás de cada consagração e como a Igreja as articula. Vamos analisar:</p>
+
+    <h3>1. Objeto e Finalidade de Cada Consagração</h3>
+    <ul>
+        <li><strong>Consagração ao Sagrado Coração de Jesus:</strong> É a <strong>consagração à Pessoa de Jesus Cristo</strong>, expressa através do símbolo do seu Coração (amor humano e divino, sofredor, eucarístico). É uma entrega total a Ele, reconhecendo-O como Senhor e Salvador, e buscando reparar as ofensas contra o seu amor. É a <strong>consagração fundamental e primária</strong> de todo cristão.</li>
+        <li><strong>Consagração à Virgem Maria (ex.: "Totus Tuus" de São Luís de Montfort):</strong> É uma <strong>consagração *por meio de* Maria</strong>. Não nos consagramos a Maria como fim último, mas nos entregamos a <strong>Jesus *através* das mãos de Maria</strong>. Maria é vista como a "via" perfeita, a Mãe que nos leva ao Filho, a educadora da nossa fé.</li>
+    </ul>
+
+    <h3>2. A Relação entre as Duas: Maria Leva a Jesus</h3>
+    <p>Esta é a chave. A consagração a Maria tem um <strong>caráter instrumental e maternal</strong>. A analogia clássica é a seguinte:</p>
+    <div class="quote-box">
+        "Para se chegar ao Rei (Jesus), a melhor e mais segura via é através da intercessão e do amor da Rainha Mãe (Maria), que tem acesso privilegiado ao coração do Rei e conhece perfeitamente a sua vontade."
+    </div>
+    <p>São Luís de Montfort, grande promotor da consagração mariana, explica que essa entrega é um <strong>"meio fácil, curto, perfeito e seguro para chegar à união com Nosso Senhor"</strong>. Portanto, a consagração mariana é, na verdade, um <strong>reforço e um aprofundamento</strong> da consagração a Jesus.</p>
+
+    <h3>3. A Visão da Igreja e dos Santos</h3>
+    <p>A piedade da Igreja sempre viu o Coração de Jesus e o Coração de Maria intimamente unidos (por exemplo, na devoção aos Dois Corações). Maria é a primeira e mais perfeita consagrada ao Coração de seu Filho. Ela viveu plenamente essa união.</p>
+    <ul>
+        <li><strong>Santa Margarida Maria Alacoque</strong> (a quem Jesus revelou a devoção ao seu Sagrado Coração) tinha uma profunda devoção a Maria. Ela via em Maria o modelo de como amar e reparar o Coração de Jesus.</li>
+        <li><strong>São João Paulo II</strong>, cujo lema era "Totus Tuus" (Todo Teu, dirigido a Maria), era também um ardente devoto do Sagrado Coração de Jesus. Para ele, a consagração mariana era o caminho para se pertencer mais completamente a Cristo.</li>
+    </ul>
+
+    <h3>4. Hierarquia e Ordem</h3>
+    <p>Existe uma <strong>hierarquia de valores</strong> clara:</p>
+    <ol>
+        <li><strong>Deus Trino (Pai, Filho e Espírito Santo)</strong> é o fim último de toda consagração.</li>
+        <li><strong>Jesus Cristo</strong>, na sua humanidade sagrada (representada pelo seu Coração), é o mediador único e necessário. Toda consagração, inclusive a mariana, <strong>deve passar por Ele e terminar n'Ele</strong>.</li>
+        <li><strong>Maria Santíssima</strong> ocupa o lugar mais elevado *entre as criaturas*, como Mãe de Deus e Mãe da Igreja. Consagrar-se a ela é reconhecer seu papel único no plano da salvação e <strong>colocar-se sob sua guia materna para se conformar melhor a Cristo.</strong></li>
+    </ol>
+
+    <h3>Conclusão</h3>
+    <p>Em vez de conflito, há uma <strong>sintonia profunda</strong>:</p>
+    <ul>
+        <li><strong>Consagração ao Sagrado Coração de Jesus</strong> é o <strong>fim</strong> (a união com Cristo).</li>
+        <li><strong>Consagração à Virgem Maria</strong> é o <strong>meio privilegiado e maternal</strong> para se viver essa união com Cristo de forma mais plena, íntegra e amorosa.</li>
+    </ul>
+    <p>Portanto, um católico que vive ambas as consagrações não está dividido, mas está, na verdade, seguindo o caminho que a própria Igreja propõe: <strong>entregar-se totalmente a Jesus Cristo, nosso Redentor, confiando-nos à guia amorosa e segura de Maria, sua Mãe e nossa Mãe, que nos leva direto ao seu Coração.</strong> Ambas as devoções, quando bem compreendidas, se fundem em uma única entrega de amor a Deus.</p>
+</div>
+
+<div id="santos" class="tab-content">
+    <div class="search-container">
+        <input type="text" id="searchSantos" class="search-input" placeholder="🔍 Pesquisar Santo, Papa ou Autor..." onkeyup="filterList('santosList', 'searchSantos')">
+    </div>
+
+    <div id="santosList" class="data-list">
+        <div class="data-card"><h4>Abade Guerrico</h4><div class="content">Afirmou que é maior felicidade habitar o seio de Maria (onde o Senhor colocou Seu trono) do que o seio de Abraão.</div></div>
+
+        <div class="data-card"><h4>Abade Ruperto</h4><div class="content">Sábio e devoto, citado por dirigir-se a Maria pedindo para lutar contra o Verbo divino armado não com os seus próprios méritos, mas com os dela.</div></div>
+
+        <div class="data-card"><h4>Anjos (Nove Coros de)</h4><div class="content">Pregam incessantemente a incomparável Maria. Dirigem milhões de vezes a saudação angélica, prosternando-se diante dela. Eles, e até os demônios, são obrigados a proclamá-la bem-aventurada.</div></div>
+
+        <div class="data-card"><h4>Apóstolo (São Paulo)</h4><div class="content">É citado para justificar que o fiel não pertence a si mesmo, mas a Cristo, como escravo, pois foi comprado por um preço caro. Também é citado por se gloriar de estar acorrentado por Jesus Cristo (referência aos ferros da escravidão de amor).</div></div>
+
+        <div class="data-card"><h4>Bem-aventurado Alano de la Roche</h4><div class="content">Mencionou as excelências de Maria, dizendo que "os olhos não viram, o ouvido não ouviu, nem o coração do homem compreendeu". A Santíssima Virgem lhe apareceu para demonstrar o mérito do Rosário e da Ave-Maria. Maria revelou-lhe que um sinal provável e próximo de condenação eterna é a aversão, tibieza ou negligência em rezar a Saudação Angélica.</div></div>
+
+        <div class="data-card"><h4>Bem-aventurado Marinho</h4><div class="content">Irmão do Cardeal Pedro Damião, consagrou-se como escravo da Santíssima Virgem em 1016 e mereceu ser visitado e consolado por ela na hora da morte.</div></div>
+
+        <div class="data-card"><h4>Benzônio</h4><div class="content">Mencionou, em sua explicação do Magnificat, que os demônios tremem e fogem quando ouvem as palavras "Fecit potentiam in brachio suo, dispersit superbos mente cordis sui".</div></div>
+
+        <div class="data-card"><h4>Cardeal de Bérulle</h4><div class="content">Foi um dos mais zelosos em espalhar a devoção na França, apesar das perseguições e calúnias. Defendeu que a consagração não é uma novidade, mas uma perfeita renovação das promessas do santo batismo.</div></div>
+
+        <div class="data-card"><h4>Cardeal Pedro Damião</h4><div class="content">Relatou a história de seu irmão, o Bem-aventurado Marinho, que se fez escravo da Santíssima Virgem.</div></div>
+
+        <div class="data-card"><h4>Cesário Bollando</h4><div class="content">Mencionou o cavaleiro Vautier de Birbak, que fez a consagração.</div></div>
+
+        <div class="data-card"><h4>Clemente XI</h4><div class="content">Fez São Luís Maria Grignion de Montfort missionário apostólico em França para combater o jansenismo.</div></div>
+
+        <div class="data-card"><h4>Concílio de Sens</h4><div class="content">Declarou que a causa principal da corrupção dos cristãos da época era o esquecimento das obrigações assumidas no santo batismo.</div></div>
+
+        <div class="data-card"><h4>Concílio de Trento</h4><div class="content">Utiliza a expressão mancipia Christi (escravos de Jesus Cristo) para se referir aos cristãos. Seu Catecismo exorta os curas a relembrar aos fiéis que são escravos de seu Redentor e Senhor.</div></div>
+
+        <div class="data-card"><h4>Doutores</h4><div class="content">Menciona a ignorância e as trevas em que jazem os doutores católicos que raras vezes falam de Maria, temendo abusos na devoção.</div></div>
+
+        <div class="data-card"><h4>Duque Fernando da Baviera</h4><div class="content">Arcebispo de Colônia, deu aprovação a um pequeno tratado desta devoção, exortando curas e religiosos a propagá-la.</div></div>
+
+        <div class="data-card"><h4>Ecolampádio (Herege)</h4><div class="content">É citado ironicamente, pois até este herege tinha a opinião de que não ter estima e amor pela Santíssima Virgem é um sinal infalível de condenação.</div></div>
+
+        <div class="data-card"><h4>F.W. Faber, Padre (Sacerdote do Oratório)</h4><div class="content">Autor do Prefácio, descreve Montfort como um homem da Providência, novo Elias, missionário do Espírito Santo e de Maria Santíssima. Afirma que a devoção a Maria na Inglaterra é fraca e que a propagação da devoção de Montfort é o remédio.</div></div>
+
+        <div class="data-card"><h4>Gerson (Doutor sábio e piedoso)</h4><div class="content">Empreendeu a explicação do Magnificat e afirmou que a Santíssima Virgem o recitava frequentemente, especialmente em ação de graças após a comunhão.</div></div>
+
+        <div class="data-card"><h4>Idiota (Autor)</h4><div class="content">Chama Maria o tesouro do Senhor e o Templo de Salomão.</div></div>
+
+        <div class="data-card"><h4>Igreja (Santa/Triunfante/Militante)</h4><div class="content">Chamam Maria de Alma Mater. A devoção a Maria é uma opinião da Igreja. Maria esmagou e exterminou todas as heresias, o que a Igreja afirma com o Espírito Santo. Qualifica a morte dos justos como o dia de seu nascimento.</div></div>
+
+        <div class="data-card"><h4>Justo Lípsio (Doutor de Lovaina)</h4><div class="content">Sábio e devoto, provou incontestavelmente que a devoção a Maria é necessária à salvação.</div></div>
+
+        <div class="data-card"><h4>M. Olier</h4><div class="content">Instituiu o seminário de São Sulpício e aprendeu a devoção à escravidão de Jesus em Maria com a Madre Inês de Jesus.</div></div>
+
+        <div class="data-card"><h4>M. Tronson (Superior Geral de São Sulpício)</h4><div class="content">Conhecido por sua prudência e piedade, aconselhou usar a expressão "escravidão de Jesus em Maria" para evitar críticas.</div></div>
+
+        <div class="data-card"><h4>Madre Inês de Jesus (Religiosa Jacobina)</h4><div class="content">Viveu em Langeac, morreu em odor de santidade (1634). Recebeu uma voz que lhe aconselhou a se fazer escrava de Jesus e Maria para se livrar de sofrimentos. Usou uma corrente de ferro até a morte.</div></div>
+
+        <div class="data-card"><h4>Montfort, São Luís Maria Grignion de</h4><div class="content">Autor e sujeito do livro. É chamado de "livro clássico" e elogiado por Padre Bernard. É um homem da Providência, novo Elias, missionário do Espírito Santo e de Maria Santíssima. Foi feito missionário apostólico por Clemente XI.</div></div>
+
+        <div class="data-card"><h4>Orígenes</h4><div class="content">Dizia, junto com São Boaventura, que Maria é a mãe de dois filhos: o homem-Deus e o homem puro (por adoção).</div></div>
+
+        <div class="data-card"><h4>Padre de Los Rios (Ordem de Santo Agostinho)</h4><div class="content">Amigo de Pe. Roias, ajudou a espalhar a devoção e escreveu um grosso volume, Hierarquia Mariana, sobre a antiguidade, excelência e solidez da devoção.</div></div>
+
+        <div class="data-card"><h4>Padre Paulo Barry, S.J.</h4><div class="content">Autor do livro Paraíso aberto a Filágia, onde coligiu grande número de devoções praticadas pelos santos.</div></div>
+
+        <div class="data-card"><h4>Padre Poiré</h4><div class="content">Douto e piedoso, autor da Tríplice coroa da Santíssima Virgem, que contém fortes argumentos em latim para provar a doutrina.</div></div>
+
+        <div class="data-card"><h4>Padre Simão de Roias (Ordem da Trindade)</h4><div class="content">Pregador do Rei Filipe III, pôs em voga esta devoção na Espanha e Alemanha.</div></div>
+
+        <div class="data-card"><h4>Padre Vicente Caraffa, S.J.</h4><div class="content">Sétimo geral da Companhia de Jesus (falecido em 1643 em odor de santidade), usava um círculo de ferro nos pés como sinal de sua servidão.</div></div>
+
+        <div class="data-card"><h4>Papas</h4><div class="content">Mencionado que a devoção de Montfort foi aprovada por Papas, mas a fonte não os lista nominalmente.</div></div>
+
+        <div class="data-card"><h4>Rev. Pe. Bernard, O.P.</h4><div class="content">Afirmou que ninguém, como Montfort, contribuiu tanto para espalhar o sentimento de nossa dependência para com a SS. Virgem.</div></div>
+
+        <div class="data-card"><h4>Rev. Pe. Cornélio a Lápide</h4><div class="content">Conhecido pela piedade e saber, examinou a devoção a pedido de bispos e teólogos e a louvou.</div></div>
+
+        <div class="data-card"><h4>Rev. Pe. Estanislau Falácio, S.J.</h4><div class="content">Incrementou maravilhosamente esta devoção na Polônia.</div></div>
+
+        <div class="data-card"><h4>Ricardo de São Lourenço</h4><div class="content">Chamou Maria de magnificência de Deus (Magnificentia Dei).</div></div>
+
+        <div class="data-card"><h4>Rodríguez (Bom irmão jesuíta)</h4><div class="content">Exemplo de uma alma que se deixou possuir e governar pelo espírito de Maria.</div></div>
+
+        <div class="data-card"><h4>Santos (em geral)</h4><div class="content">Proclamam que é impossível perceber a altura, largura ou profundeza dos méritos de Maria. Disseram que Maria é o paraíso terrestre do novo Adão. Eles buscam a Maria como seu modelo e auxílio poderoso. Revelaram que Deus quer uma devoção mais vasta, extensa e sólida à Maria. Muitos santos trilharam o "caminho ameno" de Maria, como São Efrém, São João Damasceno, São Bernardo, São Bernardino, São Boaventura, e São Francisco de Sales.</div></div>
+
+        <div class="data-card"><h4>Santos Padres</h4><div class="content">Interpretam Jacó como figura de Jesus Cristo e dos predestinados, e Esaú como figura dos réprobos. Também chamam Maria de "sala dos segredos de Deus" (aula sacramentorum). São a base da argumentação que prova a necessidade da devoção a Maria para a salvação.</div></div>
+
+        <div class="data-card"><h4>Santa Catarina de Sena</h4><div class="content">Nomeada como uma das grandes almas que Deus deu luzes proféticas sobre a renovação da Igreja e a Companhia de Maria.</div></div>
+
+        <div class="data-card"><h4>Santa Cecília</h4><div class="content">Apareceu à Madre Inês de Jesus, chamando os servos de Maria de "fiéis escravos da Rainha do céu".</div></div>
+
+        <div class="data-card"><h4>Santa Isabel</h4><div class="content">Louvou Maria, e em resposta Maria entoou o Magnificat.</div></div>
+
+        <div class="data-card"><h4>Santa religiosa do século XVII (Anônima)</h4><div class="content">Soube por revelação que Maria legou aos seus servos, em testamento, suas vestes, méritos e virtudes.</div></div>
+
+        <div class="data-card"><h4>Santo Agostinho</h4><div class="content">Afirma que o mundo era indigno de receber o Filho de Deus diretamente do Pai, por isso Ele veio por Maria. Dizia que o voto do batismo é o maior e o mais indispensável. É autor da oração fervorosa de consagração a Jesus (Tu es Christus, pater meus sanctus...) citada no texto. Afirma que Maria venceu o Todo-poderoso amorosamente.</div></div>
+
+        <div class="data-card"><h4>Santo Ambrósio</h4><div class="content">Dizia: "Que a alma de Maria esteja em cada um para aí glorificar o Senhor". Chamou o seio de Maria de "sala dos sacramentos" (aula sacramentorum).</div></div>
+
+        <div class="data-card"><h4>Santo Anselmo</h4><div class="content">É citado para afirmar que "ao poder da Virgem tudo é submisso, até Deus". Listado como Doutor que apoia a necessidade da devoção a Maria para a salvação.</div></div>
+
+        <div class="data-card"><h4>Santo Antônio de Pádua</h4><div class="content">Sua soma de trabalhos é comparada à de Montfort, sendo "incrivel e inexplicável".</div></div>
+
+        <div class="data-card"><h4>Santo Efrém, diácono de Edessa</h4><div class="content">Listado entre os Santos Padres que provaram a necessidade da devoção a Maria para a salvação.</div></div>
+
+        <div class="data-card"><h4>Santo Ildefonso</h4><div class="content">Citado em nota: Maria é a Esposa do Espírito Santo. Citado em nota: Dizia: "Eu vos sirva de tal modo, ó Mãe Vossa, que vós me aproveis que Vos servi".</div></div>
+
+        <div class="data-card"><h4>Santo Tomás (de Aquino)</h4><div class="content">Dizia que os homens fazem o voto de renunciar ao demônio no batismo. Listado entre os Doutores que apoiam a necessidade da devoção a Maria para a salvação.</div></div>
+
+        <div class="data-card"><h4>Santo Odilon, abade de Cluni</h4><div class="content">Viveu cerca de 1040 e foi um dos primeiros a praticar a devoção da escravidão a Maria na França.</div></div>
+
+        <div class="data-card"><h4>São Bernardino de Sena</h4><div class="content">Dizia que toda a glória de Maria é interior. Afirmou que todos os dons, virtudes e graças do Espírito Santo são distribuídos pelas mãos de Maria. Dizia que Maria tem o mesmo poder que Deus. Listado como Doutor que apoia a necessidade da devoção a Maria para a salvação.</div></div>
+
+        <div class="data-card"><h4>São Bernardo</h4><div class="content">Dizia que Maria é o mundo especialíssimo do Altíssimo. Afirmou que no céu e na terra, o próprio Deus está submisso à Santíssima Virgem. Dizia que é necessário um medianeiro junto do próprio Medianeiro (Jesus Cristo), e Maria é a única capaz de exercer esta função. Aconselhava: "Quando quiserdes oferecer qualquer coisa a Deus, tende o cuidado de oferecêlo pelas mãos de Maria".</div></div>
+
+        <div class="data-card"><h4>São Boaventura</h4><div class="content">Citado por dizer que o clamor incessante dos anjos é Sancta, sancta, sancta Maria, Dei Genitrix et Virgo. Afirmou que o amor e devoção a Maria é uma arma de salvação. Dizia que Maria é o caminho para chegar a Nosso Senhor. Dizia que Maria é a mãe do homem-Deus e do puro homem. Dizia que Maria guarda os santos na plenitude, impedindo que suas virtudes se dissipem. Compôs o Pequeno saltério da Santíssima Virgem.</div></div>
+
+        <div class="data-card"><h4>São Cirilo de Jerusalém</h4><div class="content">Listado entre os Santos Padres que provaram a necessidade da devoção a Maria para a salvação.</div></div>
+
+        <div class="data-card"><h4>São Dionísio o Areopagita</h4><div class="content">Viu Maria e teria-a tomado por uma divindade, tal o encanto, se a fé não lhe ensinasse o contrário.</div></div>
+
+        <div class="data-card"><h4>São Domingos</h4><div class="content">Quando pregava o Rosário, 15 mil demônios foram obrigados a confessar verdades sobre a devoção a Maria. É um dos santos que terá imitadores, que irão com o facho lúcido do Evangelho e o Santo Rosário, como cães fiéis.</div></div>
+
+        <div class="data-card"><h4>São Francisco</h4><div class="content">Viu em êxtase uma escada enorme com a Santíssima Virgem no topo, que ele devia subir para chegar ao céu.</div></div>
+
+        <div class="data-card"><h4>São Francisco de Sales</h4><div class="content">É citado como um dos santos que trilharam o caminho ameno de Maria para ir a Jesus Cristo.</div></div>
+
+        <div class="data-card"><h4>São Germano de Constantinopla</h4><div class="content">Listado entre os Santos Padres que provaram a necessidade da devoção a Maria para a salvação.</div></div>
+
+        <div class="data-card"><h4>São Gregório (Papa Gregório Magno)</h4><div class="content">Citado como um santo que afirma que onde está Maria, não entra o espírito maligno.</div></div>
+
+        <div class="data-card"><h4>São João (Evangelista)</h4><div class="content">Dizia que não devemos fazer nossas ações e devoções exteriores para agradar aos homens. O discípulo amado, que tomou Maria como todo o seu bem (Accepi eam in mea). Viu uma mulher coroada de doze estrelas.</div></div>
+
+        <div class="data-card"><h4>São João Capistrano</h4><div class="content">A Santíssima Virgem lhe apareceu para demonstrar o mérito do Rosário e da Ave-Maria.</div></div>
+
+        <div class="data-card"><h4>São João Damasceno</h4><div class="content">Maria é uma arma de salvação. Listado como Doutor que apoia a necessidade da devoção a Maria para a salvação.</div></div>
+
+        <div class="data-card"><h4>São Leão Grande</h4><div class="content">Chamou Maria de paraíso terrestre do novo Adão.</div></div>
+
+        <div class="data-card"><h4>São Miguel</h4><div class="content">Príncipe da corte celeste, é o mais zeloso em render homenagens a Maria, sempre atento a servir seus servidores.</div></div>
+
+        <div class="data-card"><h4>São Paulo (Apóstolo, figura bíblica)</h4><div class="content">Glorificava-se por estar "acorrentado por Jesus Cristo". Referido indiretamente ao citar 1 Cor 7:29-31 sobre morrer todos os dias para si.</div></div>
+
+        <div class="data-card"><h4>São Filipe Néri</h4><div class="content">Montfort é classificado com ele por seus biógrafos por manifestar a santa loucura da cruz.</div></div>
+
+        <div class="data-card"><h4>São Simeão Salus</h4><div class="content">Montfort é classificado com ele por seus biógrafos por manifestar a santa loucura da cruz.</div></div>
+
+        <div class="data-card"><h4>São Tomás</h4><div class="content">Listado entre os Doutores que apoiam a necessidade da devoção a Maria para a salvação.</div></div>
+
+        <div class="data-card"><h4>São Vicente Ferrer</h4><div class="content">Grande apóstolo de seu século, a quem Deus revelou que grandes santos, especialmente devotos de Maria, apareceriam no fim do mundo para combater os inimigos.</div></div>
+
+        <div class="data-card"><h4>Suárez, Padre (Companhia de Jesus)</h4><div class="content">Mencionado em uma prece como um modelo. Douto e piedoso, provou incontestavelmente que a devoção a Maria é necessária à salvação.</div></div>
+
+        <div class="data-card"><h4>Vautier de Birbak (Cavaleiro)</h4><div class="content">Ilustre cavaleiro (c. 1300) que fez a consagração à Santíssima Virgem.</div></div>
+    </div>
+</div>
+
+<div id="biblia" class="tab-content">
+    <div class="search-container">
+        <input type="text" id="searchBiblia" class="search-input" placeholder="🔍 Pesquisar Livro (Ex: Gênesis, Lucas)..." onkeyup="filterList('bibliaList', 'searchBiblia')">
+    </div>
+
+    <div id="bibliaList" class="data-list">
+        <div class="data-card"><h4>Gênesis 1,22</h4><div class="meta">"Crescite et multiplicamini"</div><div class="content">A ordem de Deus para crescer e multiplicar, aplicada à oração para que Jesus e Maria cresçam na alma e se multipliquem nos outros.</div></div>
+
+        <div class="data-card"><h4>Gênesis 3,15</h4><div class="meta">"Inimicitias ponam inter te et mulierem..."</div><div class="content">A primeira e célebre predição e maldição de Deus contra a serpente, referindo-se à inimizade irreconciliável entre Maria e o demônio e sua posteridade, e a vitória final de Maria que pisará sua cabeça.</div></div>
+
+        <div class="data-card"><h4>Gênesis 6,12</h4><div class="meta">"Toda a carne tinha corrompido o seu caminho"</div><div class="content">Usado para ilustrar como a alma, unida ao corpo, se torna carnal.</div></div>
+
+        <div class="data-card"><h4>Gênesis 27,8</h4><div class="meta">"Acquiesce consiliis meis"</div><div class="content">Conselho de Rebeca a Jacó: "Meu filho, segue meus conselhos", usado como figura da obediência dos predestinados à Santíssima Virgem.</div></div>
+
+        <div class="data-card"><h4>Gênesis 27,27</h4><div class="meta">"Ecce odor filii mei sicut odor agri pleni..."</div><div class="content">O Pai celeste, ao abençoar Jacó, sente o odor do campo florido, que é interpretado como o odor das virtudes e méritos de Maria.</div></div>
+
+        <div class="data-card"><h4>Gênesis 27,28</h4><div class="meta">"De rore caeli"</div><div class="content">A bênção do orvalho do céu, a graça divina, concedida aos filhos de Maria (Jacó) pelo Pai celestial.</div></div>
+
+        <div class="data-card"><h4>Gênesis 27,28</h4><div class="meta">"De pinguedine terrae"</div><div class="content">A bênção da fertilidade da terra, a abundância dos bens deste mundo, também concedida aos filhos de Maria.</div></div>
+
+        <div class="data-card"><h4>Êxodo 3,14</h4><div class="meta">"Aquele que é"</div><div class="content">Usado para descrever a Majestade infinita de Deus, em contraste com Maria, que é um "nada" ou menos que um átomo.</div></div>
+
+        <div class="data-card"><h4>1 Reis 16,7</h4><div class="meta">"Deus olha o coração"</div><div class="content">O escravo voluntário é a escravidão mais perfeita porque Deus "olha o coração".</div></div>
+
+        <div class="data-card"><h4>Salmos 2,3</h4><div class="meta">"Dirumpamus vincula eorum..."</div><div class="content">Exortação para despedaçar os grilhões do pecado.</div></div>
+
+        <div class="data-card"><h4>Salmos 4,10</h4><div class="meta">"Quoniam singulariter in spe constituisti me"</div><div class="content">O fiel servo tem uma esperança especial em Maria para se aproximar de Deus.</div></div>
+
+        <div class="data-card"><h4>Salmos 23,1</h4><div class="meta">"Domini est terra et plenitudo eius"</div><div class="content">Afirma que, por natureza, todas as criaturas são escravas de Deus, pois a Terra e sua plenitude pertencem ao Senhor.</div></div>
+
+        <div class="data-card"><h4>Salmos 36,35</h4><div class="meta">"Vidi impium superexaltatum et elevatum"</div><div class="content">O domínio dos réprobos no mundo que passa é passageiro.</div></div>
+
+        <div class="data-card"><h4>Salmos 42,1</h4><div class="meta">"Ab homine iniquo et doloso erue me"</div><div class="content">Oração do servo na comunhão, pedindo para ser livrado do homem iníquo (si mesmo/o inimigo).</div></div>
+
+        <div class="data-card"><h4>Salmos 44,14</h4><div class="meta">"Omnis gloria eius filiae Regis ab intus"</div><div class="content">Citação do Espírito Santo que significa que toda a glória da Filha do Rei está no interior, destacando que sua glória exterior é menor que a interior recebida do Criador.</div></div>
+
+        <div class="data-card"><h4>Salmos 45,6</h4><div class="meta">"Deus in medio eius non commovebitur"</div><div class="content">Oração dirigida a Maria, afirmando que se Ela habitar o coração do fiel para receber o Filho, Deus não será perturbado (em referência à dignidade do templo).</div></div>
+
+        <div class="data-card"><h4>Salmos 50,7</h4><div class="meta">"corpo do pecado"</div><div class="content">O Espírito Santo chama nosso corpo de corpo do pecado. (Também citado como Romanos 6,6 e Salmos 50,7).</div></div>
+
+        <div class="data-card"><h4>Salmos 58, 14-15</h4><div class="meta">"Et scient quia Deus dominabitur Jacob..."</div><div class="content">Predição de que os homens no fim do mundo rodearão a cidade de Deus (Maria) para se converterem e saciarem sua fome de justiça.</div></div>
+
+        <div class="data-card"><h4>Salmos 67,14</h4><div class="meta">"inter medios cleros"</div><div class="content">Descreve os apóstolos dos últimos tempos que estarão entre os padres e clérigos, mas possuirão as "asas prateadas da pomba".</div></div>
+
+        <div class="data-card"><h4>Salmos 72,26</h4><div class="meta">"Deus do coração"</div><div class="content">Deus é chamado o Deus do coração ou da vontade amorosa.</div></div>
+
+        <div class="data-card"><h4>Salmos 83</h4><div class="meta">"Quam dilecta tabernacula..."</div><div class="content">Usado para indicar a felicidade de morar na casa de Maria, o tabernáculo de Deus.</div></div>
+
+        <div class="data-card"><h4>Salmos 86,5</h4><div class="meta">"Homo et homo natus est in ea"</div><div class="content">Usado para indicar que o primeiro homem nascido em Maria é Jesus Cristo, e o segundo é um homem puro, filho de Deus e de Maria por adoção.</div></div>
+
+        <div class="data-card"><h4>Salmos 86,3</h4><div class="meta">"cidade de Deus"</div><div class="content">Nome dado à Santíssima Virgem, a cidade que os homens encontrarão no fim do mundo para a conversão e saciação da fome de justiça.</div></div>
+
+        <div class="data-card"><h4>Salmos 91,11</h4><div class="meta">"Minha velhice se encontra na misericórdia do seio"</div><div class="content">Interpretação espiritual que indica que é no seio de Maria que se atinge a plenitude da idade de Jesus Cristo, envelhecendo em santidade rapidamente.</div></div>
+
+        <div class="data-card"><h4>Salmos 93,3-4</h4><div class="meta">"Peccatores effabuntur et gloriabuntur"</div><div class="content">Usado para contrastar o domínio passageiro dos réprobos.</div></div>
+
+        <div class="data-card"><h4>Salmos 94,6</h4><div class="meta">"Venite, adoremus, venite!"</div><div class="content">Oração para rogar às criaturas que agradeçam e adorem a Jesus e Maria.</div></div>
+
+        <div class="data-card"><h4>Salmos 118,56</h4><div class="meta">"Haec facta est mihi"</div><div class="content">O servo fiel pode dizer que Maria é toda sua riqueza: "Maria foi feita para mim".</div></div>
+
+        <div class="data-card"><h4>Salmos 118,32</h4><div class="meta">"correr pelo caminho dos mandamentos"</div><div class="content">A Mãe do amor formoso alarga o coração para obedecer a Deus.</div></div>
+
+        <div class="data-card"><h4>Salmos 118,21</h4><div class="meta">"Malditos os que se afastam de teus mandamentos"</div><div class="content">Usado para advertir os que abusam da devoção a Maria.</div></div>
+
+        <div class="data-card"><h4>Salmos 118,141</h4><div class="meta">"adolescentulus sum ergo et contemptus"</div><div class="content">O fiel servo de Maria reconhece sua miséria e fragilidade ao confiar seus tesouros a Ela.</div></div>
+
+        <div class="data-card"><h4>Salmos 118,94</h4><div class="meta">"Tuus sum ego, salvum me fac!"</div><div class="content">O servo de Maria pode dizer esta oração de confiança: "Eu vos pertenço, salvai-me!".</div></div>
+
+        <div class="data-card"><h4>Salmos 130,1-2</h4><div class="meta">"Domine, non est exaltatum cor meum..."</div><div class="content">Oração do profeta sobre a humildade e confiança do servo de Maria, apoiando-se no seio de sua Mãe.</div></div>
+
+        <div class="data-card"><h4>Salmos 131,8</h4><div class="meta">"Surge, Domine, in requiem tuum..."</div><div class="content">Oração dirigida a Jesus durante a comunhão, pedindo que se levante e venha para o lugar de Seu repouso, que é Maria.</div></div>
+
+        <div class="data-card"><h4>Salmos 126,4</h4><div class="meta">"Sicut sagittae in manu potentis"</div><div class="content">Usado para descrever os servidores de Maria como flechas agudas nas mãos de Maria todo-poderosa, prontas a traspassar seus inimigos.</div></div>
+
+        <div class="data-card"><h4>Cântico dos Cânticos 3,6; 8,5</h4><div class="meta">"Quae est ista?..."</div><div class="content">A pergunta dos anjos, questionando quem é Maria, pois o Altíssimo a escondia, ou lhes ocultava infinitamente mais do que desvendava a respeito dela.</div></div>
+
+        <div class="data-card"><h4>Cântico dos Cânticos 3,4</h4><div class="meta">"Tenui eum, nec dimittam..."</div><div class="content">Usado na oração durante a comunhão ao se dirigir ao Filho, pedindo para introduzi-Lo na morada da Mãe e não deixá-Lo partir sem que Ele se aloje aí.</div></div>
+
+        <div class="data-card"><h4>Cântico dos Cânticos 4,12</h4><div class="meta">"Maria é a fonte selada"</div><div class="content">Maria é comparada à fonte selada, a esposa fiel do Espírito Santo, onde só Ele pode penetrar.</div></div>
+
+        <div class="data-card"><h4>Cântico dos Cânticos 4,12</h4><div class="meta">"Hortus conclusus soror mea sponsa..."</div><div class="content">O Espírito Santo chama Maria de jardim fechado e fonte selada, indicando que ela é guardada e selada, e só se pode ter acesso a ela por uma graça especial.</div></div>
+
+        <div class="data-card"><h4>Cântico dos Cânticos 6,3</h4><div class="meta">"ut castrorum acies ordinata"</div><div class="content">Maria acompanha e protege seus servos como um exército em linha de batalha.</div></div>
+
+        <div class="data-card"><h4>Provérbios 3,9</h4><div class="meta">"Honra o Senhor com os teus haveres"</div><div class="content">Citado em nota de rodapé para contrastar a substância dos réprobos.</div></div>
+
+        <div class="data-card"><h4>Provérbios 8,17</h4><div class="meta">"Ego diligentes me diligo"</div><div class="content">Palavras da Sabedoria (Maria), mostrando que ela ama seus filhos de um amor efetivo e eficaz: "Eu amo aqueles que me amam".</div></div>
+
+        <div class="data-card"><h4>Provérbios 8,35</h4><div class="meta">"Quem encontrar Maria encontrará a vida"</div><div class="content">Usado para enfatizar que quem encontra Maria, encontra Jesus Cristo, que é a vida.</div></div>
+
+        <div class="data-card"><h4>Provérbios 8,32</h4><div class="meta">"Bem-aventurados os que praticam minhas virtudes"</div><div class="content">Maria diz que os que imitam suas virtudes são felizes.</div></div>
+
+        <div class="data-card"><h4>Provérbios 9,5</h4><div class="meta">"Vinde, comei do meu pão e bebei do vinho..."</div><div class="content">Maria, sob o nome da Sabedoria, convida seus filhos à alimentação espiritual (Jesus).</div></div>
+
+        <div class="data-card"><h4>Provérbios 23,26</h4><div class="meta">"pede o coração"</div><div class="content">Deus pede o coração e a vontade amorosa do fiel.</div></div>
+
+        <div class="data-card"><h4>Eclesiástico 3,5</h4><div class="meta">"Qui honorat matrem, quasi qui thesaurizat"</div><div class="content">Aquele que honra a Maria, sua Mãe, ao ponto de submeter-se a ela e obedecer-lhe em tudo, em breve se tornará rico, acumulando tesouros.</div></div>
+
+        <div class="data-card"><h4>Eclesiástico 6,24</h4><div class="meta">"Audi, fili, et accipe consilium intellectus"</div><div class="content">Conselho para receber advertência antes de aceitar as cadeias da Sabedoria.</div></div>
+
+        <div class="data-card"><h4>Eclesiástico 6,25</h4><div class="meta">"Iniice pedem tuum in compedes illius..."</div><div class="content">Exortação do Espírito Santo para que se ponham os pés e o pescoço nos ferros gloriosos e cadeias da Sabedoria (Jesus Cristo).</div></div>
+
+        <div class="data-card"><h4>Eclesiástico 6,26</h4><div class="meta">"Subiice humerum tuum et porta illam..."</div><div class="content">Exortação a curvar os ombros, carregar a Sabedoria e não se enfadar de suas correntes.</div></div>
+
+        <div class="data-card"><h4>Eclesiástico 6,31</h4><div class="meta">"Vincula illius, alligatura salutaris"</div><div class="content">As cadeias da Sabedoria são cadeias de salvação.</div></div>
+
+        <div class="data-card"><h4>Eclesiástico 24,12</h4><div class="meta">"In electis meis mitte radices"</div><div class="content">Palavras de Deus Espírito Santo a Maria: "Minha bem-amada e minha esposa, lança em meus eleitos as raízes de todas as virtudes."</div></div>
+
+        <div class="data-card"><h4>Eclesiástico 24,13</h4><div class="meta">"In Iacob inhabita"</div><div class="content">"Habita em Jacob" - Palavras de Deus Pai a Maria, pedindo que ela faça sua morada e residência nos filhos e predestinados.</div></div>
+
+        <div class="data-card"><h4>Eclesiástico 24,13</h4><div class="meta">"In Israel hereditare"</div><div class="content">"Possui tua herança em Israel" - Palavras de Deus Filho a Maria, concedendo a ela os predestinados como sua herança e possessão.</div></div>
+
+        <div class="data-card"><h4>Eclesiástico 24,24</h4><div class="meta">"Mãe do amor formoso"</div><div class="content">Maria, que aliviará o coração do fiel de todo escrúpulo e temor servil, enchendo-o de puro amor.</div></div>
+
+        <div class="data-card"><h4>Eclesiástico 24,26</h4><div class="meta">"Enchei-vos de meus frutos"</div><div class="content">Maria, como Sabedoria, convida à nutrição espiritual.</div></div>
+
+        <div class="data-card"><h4>Eclesiástico 24,30</h4><div class="meta">"Qui operantur in me, non peccabunt"</div><div class="content">Maria diz que os que se guiam por ela não pecarão, referindo-se aos que habitam em seu espírito.</div></div>
+
+        <div class="data-card"><h4>Isaías 10,27</h4><div class="meta">"O jugo apodrece pelo óleo"</div><div class="content">A graça e a unção da devoção a Maria tornam leve o jugo de Jesus Cristo.</div></div>
+
+        <div class="data-card"><h4>Isaías 33,21</h4><div class="meta">"Magnificentia Dei"</div><div class="content">Maria é a magnificência de Deus, onde Deus só é magnífico.</div></div>
+
+        <div class="data-card"><h4>Isaías 66,12</h4><div class="meta">"levados ao seio"</div><div class="content">Os filhos de Maria são levados ao seio dela.</div></div>
+
+        <div class="data-card"><h4>Ezequiel 44,2-3</h4><div class="meta">"porta oriental"</div><div class="content">A Santíssima Virgem é chamada a porta por onde Jesus Cristo entra e virá ao mundo.</div></div>
+
+        <div class="data-card"><h4>Oseias 11,4</h4><div class="meta">"Traham eos in vinculis caritatis"</div><div class="content">Deus atrai os predestinados pelas cadeias da caridade.</div></div>
+
+        <div class="data-card"><h4>Zacarias 9,17</h4><div class="meta">"o vinho que gera virgens"</div><div class="content">O vinho que embriaga os servos de Maria, fortalecendo-os com o pão vivo.</div></div>
+
+        <div class="data-card"><h4>Ageu 1,6</h4><div class="meta">"Muito trabalhastes e pouco ganhastes"</div><div class="content">As almas que buscam a Cristo fora de Maria trabalham muito com pouco fruto.</div></div>
+
+        <div class="data-card"><h4>Mateus 5,16</h4><div class="meta">"Assim brilhe a vossa luz diante dos homens..."</div><div class="content">Usado para justificar as práticas exteriores da devoção, que devem ser feitas para glorificar a Deus.</div></div>
+
+        <div class="data-card"><h4>Mateus 7,26-27</h4><div class="meta">"Fundamento sobre areia movediça"</div><div class="content">Exemplo de que o fundamento da salvação deve ser Jesus Cristo.</div></div>
+
+        <div class="data-card"><h4>Mateus 13,28</h4><div class="meta">"Inimicus homo hoc fecit"</div><div class="content">O servo de Maria pode dizer: "Eu, que sou o meu maior inimigo, cometi esses pecados" (em referência à parábola do joio).</div></div>
+
+        <div class="data-card"><h4>Mateus 24,15; 19,12</h4><div class="meta">"Que legit, intelligat. Qui potest capere, capiat"</div><div class="content">Exortação àqueles que leem e compreendem o mistério da devoção.</div></div>
+
+        <div class="data-card"><h4>Mateus 19,20</h4><div class="meta">"Se, mesmo neste mundo, ele dá o cêntuplo..."</div><div class="content">Referência de Jesus sobre a recompensa para aqueles que abandonam os bens exteriores por Seu amor.</div></div>
+
+        <div class="data-card"><h4>Mateus 23,23</h4><div class="meta">"Haec oportuit facere et illa non omittere"</div><div class="content">"É preciso fazer isto sem omitir aquilo", usado para afirmar que as práticas exteriores da devoção são importantes e não devem ser negligenciadas.</div></div>
+
+        <div class="data-card"><h4>Mateus 25,24-30</h4><div class="meta">"Filho, servo inútil"</div><div class="content">A condenação do servo que não fez valer seu talento.</div></div>
+
+        <div class="data-card"><h4>Marcos / João 12,25</h4><div class="meta">"Quem quisesse seguilo devia renunciar a si mesmo..."</div><div class="content">A Sabedoria infinita ordena que nos odiemos, porque somos grandemente dignos de ódio.</div></div>
+
+        <div class="data-card"><h4>Lucas 1,28</h4><div class="meta">"Maria era cheia de graça"</div><div class="content">Maria recebeu a plenitude da graça na saudação do arcanjo Gabriel.</div></div>
+
+        <div class="data-card"><h4>Lucas 1,30</h4><div class="meta">"Invenisti enim gratiam apud Deum"</div><div class="content">Maria mereceu e alcançou graça diante de Deus, para receber o Filho de Deus.</div></div>
+
+        <div class="data-card"><h4>Lucas 1,35</h4><div class="meta">"o Espírito Santo a cobriu com sua sombra inefável"</div><div class="content">Maria recebeu a superabundância da graça quando o Espírito Santo a cobriu com sua sombra.</div></div>
+
+        <div class="data-card"><h4>Lucas 1,38</h4><div class="meta">"Ecce ancilla Domini; fiat mihi secundum verbum tuum"</div><div class="content">As palavras de Maria, que se declarou a escrava do Senhor, e a oração do fiel servo durante a comunhão.</div></div>
+
+        <div class="data-card"><h4>Lucas 1,46</h4><div class="meta">"Minha alma glorifica o Senhor" (Magnificat)</div><div class="content">O Magnificat de Maria, que ela entoou como eco fiel de Deus quando louvada por Santa Isabel.</div></div>
+
+        <div class="data-card"><h4>Lucas 1,51</h4><div class="meta">"Fecit potentiam in brachio suo, dispersit superbos mente cordis sui"</div><div class="content">Trecho do Magnificat que faz os demônios tremerem e fugirem, segundo Benzônio.</div></div>
+
+        <div class="data-card"><h4>Lucas 1,52</h4><div class="meta">"exalta os humildes"</div><div class="content">A vontade do Altíssimo, que exalta os humildes, para que o céu, a terra e o inferno se curvem às ordens de Maria.</div></div>
+
+        <div class="data-card"><h4>Lucas 5,5</h4><div class="meta">"Nós somos indignos..."</div><div class="content">As almas que buscam Jesus fora de Maria labutam com pouco fruto.</div></div>
+
+        <div class="data-card"><h4>Lucas 17,21</h4><div class="meta">"O reino de Deus está no meio de vós"</div><div class="content">Usado para definir o reino de Jesus Cristo como sendo principalmente no coração do homem.</div></div>
+
+        <div class="data-card"><h4>Lucas 18,41</h4><div class="meta">"Domine, ut videam"</div><div class="content">Oração para pedir o conhecimento de si mesmo ("Senhor, fazei que eu veja").</div></div>
+
+        <div class="data-card"><h4>João 1,13</h4><div class="meta">"nascidos de Deus e de Maria..."</div><div class="content">As almas bem-nascidas, nascidas de Deus e de Maria, e não do sangue, ou da vontade da carne, nem da vontade do homem.</div></div>
+
+        <div class="data-card"><h4>João 2,5</h4><div class="meta">"Fazei tudo o que Ele vos disser"</div><div class="content">O conselho de Maria nas bodas de Caná, mostrando a eficácia da obediência à Virgem.</div></div>
+
+        <div class="data-card"><h4>João 2,4; 19,26</h4><div class="meta">"mulier"</div><div class="content">Termo usado por Deus Filho para tratar Maria como mulher, em humildade, como uma estrangeira.</div></div>
+
+        <div class="data-card"><h4>João 3,30</h4><div class="meta">"Te oportet crescere, me autem minui"</div><div class="content">"É preciso que cresçais em minha alma e que eu diminua"; a oração do fiel para que Jesus cresça em si.</div></div>
+
+        <div class="data-card"><h4>João 12,24-25</h4><div class="meta">"Se o grão de trigo..." (Nisi granum frumenti...)</div><div class="content">A necessidade de morrer para si mesmo para produzir fruto.</div></div>
+
+        <div class="data-card"><h4>João 12,32</h4><div class="meta">"Omnia traham ad meipsum"</div><div class="content">Jesus, pendente na cruz, atrai tudo a Si, usando as cadeias da caridade para atrair os predestinados.</div></div>
+
+        <div class="data-card"><h4>João 14,6</h4><div class="meta">"o caminho, a verdade e a vida"</div><div class="content">Definição de Jesus Cristo, reforçando que Maria é o caminho para encontrá-Lo (a Vida).</div></div>
+
+        <div class="data-card"><h4>João 15,6</h4><div class="meta">"unido a ele, como um galho ao tronco da videira"</div><div class="content">Necessidade de união com Jesus Cristo.</div></div>
+
+        <div class="data-card"><h4>João 17,10</h4><div class="meta">"Omnia mea tua sunt, et omnia tua mea sunt"</div><div class="content">"Todas as minhas coisas são tuas, e as tuas são minhas." O servo fiel pode dizer a Jesus, por Maria.</div></div>
+
+        <div class="data-card"><h4>João 19,27</h4><div class="meta">"Accepi eam in mea"</div><div class="content">As palavras do discípulo amado (João), que tomou Maria como todo o seu bem, modelo para o fiel servo.</div></div>
+
+        <div class="data-card"><h4>Atos 9,12</h4><div class="meta">"abaixo do céu nenhum outro nome foi dado..."</div><div class="content">Parte de uma série de citações que estabelecem Jesus Cristo como o único fim último de todas as devoções.</div></div>
+
+        <div class="data-card"><h4>Romanos 6,6</h4><div class="meta">"corpo do pecado"</div><div class="content">O Espírito Santo chama nosso corpo de corpo do pecado.</div></div>
+
+        <div class="data-card"><h4>Romanos 7,4</h4><div class="meta">"produzir frutos para o homem-Deus"</div><div class="content">No batismo, passamos a depender de Cristo para produzir frutos.</div></div>
+
+        <div class="data-card"><h4>Romanos 8,14</h4><div class="meta">"Espírito de Deus"</div><div class="content">São filhos de Deus os que se conduzem pelo espírito de Deus (e, por extensão, pelo espírito de Maria).</div></div>
+
+        <div class="data-card"><h4>Romanos 8,21</h4><div class="meta">"liberdade dos filhos de Deus"</div><div class="content">Esta devoção tira o temor servil e dá a liberdade interior.</div></div>
+
+        <div class="data-card"><h4>Romanos 9,13</h4><div class="meta">"Iacob dilexi, Esau autem odio habui"</div><div class="content">"Amei Jacó, porém aborreci Esaú". Citado para mostrar que Maria ama seus servos porque Deus os ama (os predestinados).</div></div>
+
+        <div class="data-card"><h4>Romanos 13,10</h4><div class="meta">"Quem ama o seu próximo cumpriu a lei"</div><div class="content">O ouro da caridade que os apóstolos dos últimos tempos deixam após si, que é o cumprimento da lei.</div></div>
+
+        <div class="data-card"><h4>1 Coríntios 3,11</h4><div class="meta">"único fundamento"</div><div class="content">Deus não deu outro fundamento para a salvação senão Jesus Cristo.</div></div>
+
+        <div class="data-card"><h4>1 Coríntios 2,9</h4><div class="meta">"os olhos não viram, o ouvido não ouviu..."</div><div class="content">Citação do apóstolo, usada para descrever as belezas, grandezas e excelências de Maria, que são incompreensíveis.</div></div>
+
+        <div class="data-card"><h4>1 Coríntios 8,6</h4><div class="meta">"único Senhor"</div><div class="content">Jesus Cristo é o único Senhor de quem devemos depender.</div></div>
+
+        <div class="data-card"><h4>1 Coríntios 6,19</h4><div class="meta">"Não vos pertenceis"</div><div class="content">O apóstolo diz que não nos pertencemos, mas pertencemos a Cristo, como membros e escravos, pois fomos comprados pelo preço do sangue de Cristo.</div></div>
+
+        <div class="data-card"><h4>1 Coríntios 7,29-31</h4><div class="meta">"ver como se não víssemos..."</div><div class="content">A renúncia necessária aos sentidos do corpo, na prática de morrer para si.</div></div>
+
+        <div class="data-card"><h4>1 Coríntios 15,31</h4><div class="meta">"Morrer todos os dias" (Quotidie morior)</div><div class="content">A renúncia necessária às operações das faculdades da alma e dos sentidos do corpo, para despojar-se de si mesmo.</div></div>
+
+        <div class="data-card"><h4>2 Coríntios 4,7</h4><div class="meta">"Habemus thesaurum istum in vasis fictilibus"</div><div class="content">O tesouro das graças é guardado em vasos frágeis (o corpo corruptível e a alma fraca).</div></div>
+
+        <div class="data-card"><h4>2 Coríntios 9,6</h4><div class="meta">"Quem semeia em bênçãos, de bênçãos colherá"</div><div class="content">O fiel que semeia sob as bênçãos de Jesus e Maria colherá bênçãos eternas.</div></div>
+
+        <div class="data-card"><h4>Gálatas 4,19</h4><div class="meta">"Quos iterum parturio, donec formetur Christus in vobis"</div><div class="content">Palavras de São Paulo que o autor aplica a Maria, que dá à luz os filhos de Deus até que Jesus Cristo seja formado neles.</div></div>
+
+        <div class="data-card"><h4>Efésios 1,3</h4><div class="meta">"bênção espiritual em Cristo Jesus"</div><div class="content">Deus nos abençoou com toda a bênção espiritual.</div></div>
+
+        <div class="data-card"><h4>Efésios 2,10</h4><div class="meta">"Criados em Jesus Cristo para boas ações"</div><div class="content">As boas obras pertencem exclusivamente a Jesus Cristo, o único fim de nossas boas ações.</div></div>
+
+        <div class="data-card"><h4>Efésios 3,1</h4><div class="meta">"acorrentados por Jesus Cristo"</div><div class="content">São Paulo se gloria de suas cadeias, mostrando que as cadeias da escravidão a Jesus em Maria são honrosas.</div></div>
+
+        <div class="data-card"><h4>Efésios 4,13</h4><div class="meta">"Até à plenitude da idade de Jesus Cristo"</div><div class="content">A meta da vida cristã, que é alcançada no caminho seguro de Maria.</div></div>
+
+        <div class="data-card"><h4>Efésios 6,17</h4><div class="meta">"a espada de dois gumes da palavra de Deus"</div><div class="content">Os apóstolos dos últimos tempos usarão a palavra de Deus para combater os inimigos.</div></div>
+
+        <div class="data-card"><h4>Filipenses 2,7</h4><div class="meta">"tomou a forma de escravo"</div><div class="content">O próprio Jesus Cristo se submeteu à escravidão por nosso amor, dando-nos um exemplo de servidão.</div></div>
+
+        <div class="data-card"><h4>Colossenses 1,18</h4><div class="meta">"único chefe"</div><div class="content">Jesus Cristo é nosso único chefe ao qual devemos estar unidos.</div></div>
+
+        <div class="data-card"><h4>Colossenses 2,9</h4><div class="meta">"plenitude da Divindade"</div><div class="content">Jesus Cristo é o Alfa e Ômega.</div></div>
+
+        <div class="data-card"><h4>Colossenses 3,3</h4><div class="meta">"vida está oculta com Jesus Cristo em Deus"</div><div class="content">O fruto do puro amor é comunicado às almas que estão mortas para si mesmas.</div></div>
+
+        <div class="data-card"><h4>1 Timóteo 6,20</h4><div class="meta">"Depositum custodi"</div><div class="content">A oração do servo a Maria: "Minha boa Mãe e Soberana, conservai o depósito" (das graças e virtudes).</div></div>
+
+        <div class="data-card"><h4>2 Timóteo 2,13</h4><div class="meta">"Fidelis permanet, se ipsam negare non potest"</div><div class="content">Maria, a Virgem fiel, permanece fiel e não falta à sua palavra.</div></div>
+
+        <div class="data-card"><h4>Hebreus 4,16</h4><div class="meta">"Cheguemo-nos, pois, confiadamente, ao trono da graça"</div><div class="content">O trono da misericórdia de Deus, que é Maria, por onde se deve aproximar de Jesus.</div></div>
+
+        <div class="data-card"><h4>Hebreus 6,8</h4><div class="meta">"terra seca e árida"</div><div class="content">Se a alma não for orvalhada pela Ave-Maria, não dará fruto, e estará perto de ser amaldiçoada.</div></div>
+
+        <div class="data-card"><h4>Hebreus 10,5-9</h4><div class="meta">"Jesus ingrediens mundum dicit..."</div><div class="content">Jesus, ao entrar no mundo, aceitou fazer a vontade do Pai, em Maria.</div></div>
+
+        <div class="data-card"><h4>Hebreus 10,38</h4><div class="meta">"Iustus meus ex fide vivit"</div><div class="content">"O justo vive da fé", especialmente na Santa Comunhão, que é um ato de fé.</div></div>
+
+        <div class="data-card"><h4>Tiago 4,6</h4><div class="meta">"Deus resiste aos soberbos e dá sua graça aos humildes"</div><div class="content">A importância da humildade na vida cristã, promovida por esta devoção.</div></div>
+
+        <div class="data-card"><h4>1 Pedro 5,8</h4><div class="meta">"O demônio... anda incessantemente ao redor de nós..."</div><div class="content">O perigo constante do demônio, que exige que o fiel confie seus tesouros a Maria.</div></div>
+
+        <div class="data-card"><h4>Apocalipse 1,8</h4><div class="meta">"o alfa e o ômega"</div><div class="content">Jesus Cristo deve ser o fim último de todas as nossas devoções.</div></div>
+
+        <div class="data-card"><h4>Apocalipse 12,1</h4><div class="meta">"uma mulher coroada de doze estrelas..."</div><div class="content">A figura da Santíssima Virgem, que é honrada na recitação da coroinha de doze Ave-Marias.</div></div>
+    </div>
+</div>
+
+<script>
+    // Função para trocar de abas
+    function openTab(evt, tabName) {
+        var i, tabContent, tabBtn;
+        
+        tabContent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabContent.length; i++) {
+            tabContent[i].style.display = "none";
+            tabContent[i].classList.remove("active");
+        }
+        
+        tabBtn = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tabBtn.length; i++) {
+            tabBtn[i].className = tabBtn[i].className.replace(" active", "");
+        }
+        
+        document.getElementById(tabName).style.display = "block";
+        setTimeout(() => document.getElementById(tabName).classList.add("active"), 10);
+        evt.currentTarget.className += " active";
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Botão voltar ao topo
+    var backToTopBtn = document.getElementById("backToTop");
+
+    window.onscroll = function() {
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            backToTopBtn.style.display = "block";
+        } else {
+            backToTopBtn.style.display = "none";
+        }
+    };
+
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Função de Pesquisa Inteligente
+    function filterList(listId, inputId) {
+        var input, filter, list, cards, h4, txtValue, content, meta;
+        input = document.getElementById(inputId);
+        filter = input.value.toUpperCase();
+        list = document.getElementById(listId);
+        cards = list.getElementsByClassName("data-card");
+
+        for (var i = 0; i < cards.length; i++) {
+            h4 = cards[i].getElementsByTagName("h4")[0];
+            content = cards[i].getElementsByClassName("content")[0];
+            meta = cards[i].getElementsByClassName("meta")[0]; 
+            
+            var textToSearch = h4.textContent || h4.innerText;
+            if (content) textToSearch += " " + content.textContent;
+            if (meta) textToSearch += " " + meta.textContent;
+
+            if (textToSearch.toUpperCase().indexOf(filter) > -1) {
+                cards[i].style.display = "";
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
